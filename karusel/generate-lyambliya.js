@@ -5,6 +5,9 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const W = 1080, H = 1350;
+// AI rasmlar photos/ papkasida (lyam-*.jpg). Fayl bo'lmasa — ikonka chiqadi.
+const foto = (n) => { const f = path.join(__dirname, "photos", n);
+  return fs.existsSync(f) ? `data:image/jpeg;base64,${fs.readFileSync(f).toString("base64")}` : null; };
 const RED = "#C8102E", RED2 = "#E23B4A", INK = "#2B1A1C", PINK = "#FCE4E7";
 const OUT = path.join(__dirname, "output-lyambliya");
 
@@ -60,11 +63,11 @@ const page = (inner, n, total) => `<!doctype html><html><head><meta charset="utf
   ${deco}${inner}${badge}<div class="count">${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")} ›</div></body></html>`;
 
 const belgilar = [
-  { ic: "qorin", nom: "Qorin ogʻrigʻi va dam boʻlishi", qator: ["Kindik atrofida tez-tez ogʻriq", "Ovqatdan keyin qorin shishishi", "Qorinda qurillash, gaz"] },
-  { ic: "ich", nom: "Ich ketishi yoki qabziyat", qator: ["Najas suyuq, koʻpikli, yogʻli", "Badboʻy hid", "Ich ketishi va qabziyat almashib turishi"] },
-  { ic: "kongil", nom: "Koʻngil aynishi, ishtahasizlik", qator: ["Ertalab koʻngil aynishi", "Ishtaha yoʻqolishi", "Ogʻizda achchiq taʼm"] },
-  { ic: "holsiz", nom: "Holsizlik va vazn yoʻqotish", qator: ["Tez charchash, rangparlik", "Bola vazn olmaydi", "Uyquda tishlarini gʻijirlatish, bezovtalik"] },
-  { ic: "teri", nom: "Teri toshmalari va allergiya", qator: ["Teri qichishi, toshmalar", "Davolansa ham qaytadigan dermatit", "Sababsiz allergiya"] },
+  { ic: "qorin", foto: "lyam-1.jpg", nom: "Qorin ogʻrigʻi va dam boʻlishi", qator: ["Kindik atrofida tez-tez ogʻriq", "Ovqatdan keyin qorin shishishi", "Qorinda qurillash, gaz"] },
+  { ic: "ich", foto: "lyam-2.jpg", nom: "Ich ketishi yoki qabziyat", qator: ["Najas suyuq, koʻpikli, yogʻli", "Badboʻy hid", "Ich ketishi va qabziyat almashib turishi"] },
+  { ic: "kongil", foto: "lyam-3.jpg", nom: "Koʻngil aynishi, ishtahasizlik", qator: ["Ertalab koʻngil aynishi", "Ishtaha yoʻqolishi", "Ogʻizda achchiq taʼm"] },
+  { ic: "holsiz", foto: "lyam-4.jpg", nom: "Holsizlik va vazn yoʻqotish", qator: ["Tez charchash, rangparlik", "Bola vazn olmaydi", "Uyquda tishlarini gʻijirlatish, bezovtalik"] },
+  { ic: "teri", foto: "lyam-5.jpg", nom: "Teri toshmalari va allergiya", qator: ["Teri qichishi, toshmalar", "Davolansa ham qaytadigan dermatit", "Sababsiz allergiya"] },
 ];
 const TOTAL = belgilar.length + 4;
 const slides = [];
@@ -77,9 +80,11 @@ slides.push(page(`
     <div style="margin:22px 0 0 24px;font-size:58px;font-weight:800;font-style:italic;line-height:1.08;color:${INK}">borligini bildiruvchi</div>
     <div class="pill" style="margin-top:22px;padding:20px 46px"><span style="font-size:84px;line-height:1">5 ta belgi</span></div>
   </div>
-  <div class="circle" style="left:300px;top:640px;width:500px;height:500px">${icon("ichak")}</div>
-  <div style="position:absolute;left:640px;top:820px;width:300px;height:300px;color:${RED};filter:drop-shadow(0 16px 26px rgba(200,16,46,.3))">${icon("lupa").replace('class="ic "','style="width:300px;height:300px"')}</div>
-  <div class="sub" style="position:absolute;left:56px;top:560px;padding:16px 34px;font-size:38px">Farzandingizda ham bormi?</div>
+  ${foto("lyam-0.jpg") ? `<div style="position:absolute;left:56px;right:56px;top:660px;height:480px;border-radius:44px;border:8px solid #fff;
+    box-shadow:0 20px 50px rgba(200,16,46,.22);background:url(${foto("lyam-0.jpg")}) center 30%/cover"></div>` :
+    `<div class="circle" style="left:300px;top:640px;width:500px;height:500px">${icon("ichak")}</div>`}
+  <div style="position:absolute;left:770px;top:540px;width:260px;height:260px;color:${RED};filter:drop-shadow(0 16px 26px rgba(200,16,46,.3))">${icon("lupa").replace('class="ic "','style="width:260px;height:260px"')}</div>
+  <div class="sub" style="position:absolute;left:56px;top:570px;padding:16px 34px;font-size:38px">Farzandingizda ham bormi?</div>
 `, 1, TOTAL));
 
 // 2–6. Belgilar
@@ -89,22 +94,19 @@ belgilar.forEach((b, k) => {
     <div style="position:absolute;left:56px;top:96px;width:820px">
       <div class="pill" style="padding:24px 50px"><span style="font-size:72px;line-height:1">Lyambliya<br>belgisi</span></div>
     </div>
-    <div class="sub" style="position:absolute;left:72px;top:360px;padding:18px 36px;font-size:44px;max-width:760px">${b.nom}</div>
-    <div class="circle" style="right:56px;top:150px;width:250px;height:250px">${icon("ichak")}</div>
-    <div style="position:absolute;left:56px;right:56px;top:480px;height:540px;background:#fff;border-radius:44px;
-      box-shadow:0 20px 50px rgba(200,16,46,.16);display:flex;align-items:center;gap:44px;padding:40px 46px">
-      <div style="flex:none;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fbe1e5 75%);
-        border:6px solid ${RED};color:${RED};display:flex;align-items:center;justify-content:center;position:relative">
-        ${icon(b.ic).replace('class="ic "', 'style="width:220px;height:220px"')}
-        <div style="position:absolute;left:-18px;top:-18px;background:${RED};color:#fff;font-size:64px;font-weight:800;font-style:italic;
-          border-radius:50%;width:118px;height:118px;display:flex;align-items:center;justify-content:center;border:6px solid #fff;
-          box-shadow:0 10px 22px rgba(200,16,46,.35)">0${k + 1}</div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:26px">
-        ${b.qator.map((q) => `<div style="display:flex;gap:20px;align-items:flex-start;font-size:42px;line-height:1.22;font-weight:600">
-          <svg viewBox="0 0 40 40" style="flex:none;width:44px;height:44px;margin-top:2px"><circle cx="20" cy="20" r="20" fill="${RED}"/>
-          <path d="M11 21l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${q}</span></div>`).join("")}
-      </div>
+    <div class="sub" style="position:absolute;left:72px;top:340px;padding:16px 34px;font-size:44px;max-width:760px">${b.nom}</div>
+    <div style="position:absolute;left:56px;right:56px;top:440px;height:470px;border-radius:44px;overflow:hidden;border:8px solid #fff;
+      box-shadow:0 20px 50px rgba(200,16,46,.22);background:#fbe1e5 ${foto(b.foto) ? `url(${foto(b.foto)}) center/cover` : ""};
+      display:flex;align-items:center;justify-content:center;color:${RED}">${foto(b.foto) ? "" : icon(b.ic).replace('class="ic "', 'style="width:260px;height:260px"')}</div>
+    <div class="circle" style="right:40px;top:150px;width:250px;height:250px">${icon(b.ic)}</div>
+    <div style="position:absolute;left:30px;top:410px;background:${RED};color:#fff;font-size:60px;font-weight:800;font-style:italic;
+      border-radius:50%;width:116px;height:116px;display:flex;align-items:center;justify-content:center;border:6px solid #fff;
+      box-shadow:0 10px 22px rgba(200,16,46,.35)">0${k + 1}</div>
+    <div style="position:absolute;left:56px;right:56px;top:936px;background:#fff;border-radius:36px;padding:24px 34px;
+      box-shadow:0 12px 30px rgba(200,16,46,.14);display:flex;flex-direction:column;gap:12px">
+      ${b.qator.map((q) => `<div style="display:flex;gap:16px;align-items:center;font-size:34px;line-height:1.2;font-weight:600">
+        <svg viewBox="0 0 40 40" style="flex:none;width:36px;height:36px"><circle cx="20" cy="20" r="20" fill="${RED}"/>
+        <path d="M11 21l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${q}</span></div>`).join("")}
     </div>
   `, k + 2, TOTAL));
 });
