@@ -147,15 +147,20 @@ slides.push(page(`
 // 9. CTA
 slides.push(page(`
   ${burst(920, 70, 15)}
-  <div style="position:absolute;left:56px;top:110px"><div class="pill" style="padding:26px 52px"><span style="font-size:80px;line-height:1.05">Konsultatsiyaga<br>yoziling</span></div></div>
-  <div class="circle" style="right:70px;top:430px;width:300px;height:300px">${icon("shifokor")}</div>
-  <div style="position:absolute;left:56px;top:440px;width:600px;font-size:46px;line-height:1.3;font-weight:600">
+  <div style="position:absolute;left:56px;top:80px"><div class="pill" style="padding:22px 46px"><span style="font-size:70px;line-height:1.05">Konsultatsiyaga<br>yoziling</span></div></div>
+  <div class="circle" style="right:70px;top:330px;width:220px;height:220px">${icon("shifokor")}</div>
+  <div style="position:absolute;left:56px;top:350px;width:640px;font-size:44px;line-height:1.3;font-weight:600">
     Belgilardan birortasi <b style="color:${RED}">tanish boʻlsa</b>, vaqtni boy bermang.</div>
-  <div style="position:absolute;left:56px;right:56px;top:800px;background:#fff;border-radius:44px;padding:40px 46px;
+  <div style="position:absolute;left:56px;right:56px;top:580px;background:#fff;border-radius:40px;padding:26px 40px;
     box-shadow:0 20px 50px rgba(120,80,190,.18);text-align:center">
-    <div style="font-size:44px;font-weight:600">Direktga</div>
-    <div class="pill" style="margin:16px 0;padding:16px 44px"><span style="font-size:72px;line-height:1">«LYAMBLIYA»</span></div>
-    <div style="font-size:44px;font-weight:600">deb yozing</div>
+    <span style="font-size:40px;font-weight:600">Direktga </span>
+    <span class="pill" style="padding:10px 32px;vertical-align:middle"><span style="font-size:52px;line-height:1">«LYAMBLIYA»</span></span>
+    <span style="font-size:40px;font-weight:600"> deb yozing</span>
+  </div>
+  <div style="position:absolute;left:56px;right:56px;top:760px;background:#fff;border-radius:40px;padding:28px 40px;
+    box-shadow:0 20px 50px rgba(120,80,190,.18);text-align:center">
+    <div style="font-size:38px;font-weight:600;margin-bottom:14px">yoki qoʻngʻiroq qiling 📞</div>
+    ${["+998 50 790 43 39", "+998 33 545 33 22"].map((t) => `<div style="font-size:64px;font-weight:800;font-style:italic;color:${RED};line-height:1.25;letter-spacing:-1px">${t}</div>`).join("")}
   </div>
 `, TOTAL, TOTAL));
 
