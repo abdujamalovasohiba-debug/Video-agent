@@ -58,7 +58,13 @@ const deco = `
 </svg>`;
 const burst = (x, y, r = 0) => `<svg class="burst" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)" viewBox="0 0 90 90">
   <path d="M20 70L8 40M45 62L45 20M70 70L84 42" stroke="${RED}" stroke-width="9" stroke-linecap="round"/></svg>`;
-const badge = `<div class="badge">${icon("shifokor")}<div class="bar"></div><div><b>Dildora</b><b>Sogʻlomlashtirish</b><small>markazi</small></div></div>`;
+const png = (n) => { const f = path.join(__dirname, "photos", n);
+  return fs.existsSync(f) ? `data:image/png;base64,${fs.readFileSync(f).toString("base64")}` : null; };
+const LOGO_BELGI = png("dildora-logo-belgi.png"), LOGO_MATN = png("dildora-logo-matn.png");
+const badge = LOGO_BELGI && LOGO_MATN
+  ? `<div class="badge" style="padding:16px 40px 16px 28px;gap:20px"><img src="${LOGO_BELGI}" style="height:104px">
+      <div class="bar" style="background:#CC66CC"></div><img src="${LOGO_MATN}" style="height:92px"></div>`
+  : `<div class="badge">${icon("shifokor")}<div class="bar"></div><div><b>Dildora</b><b>Sogʻlomlashtirish</b><small>markazi</small></div></div>`;
 const page = (inner, n, total) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
   ${deco}${inner}${badge}<div class="count">${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")} ›</div></body></html>`;
 
