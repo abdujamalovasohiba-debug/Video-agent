@@ -83,7 +83,10 @@ slides.push(page(`
   ${foto("lyam-0.jpg") ? `<div style="position:absolute;left:56px;right:56px;top:660px;height:480px;border-radius:44px;border:8px solid #fff;
     box-shadow:0 20px 50px rgba(120,80,190,.22);background:url(${foto("lyam-0.jpg")}) center 30%/cover"></div>` :
     `<div class="circle" style="left:300px;top:640px;width:500px;height:500px">${icon("ichak")}</div>`}
-  <div style="position:absolute;left:770px;top:540px;width:260px;height:260px;color:${RED};filter:drop-shadow(0 16px 26px rgba(120,80,190,.3))">${icon("lupa").replace('class="ic "','style="width:260px;height:260px"')}</div>
+  ${foto("lyam-giardia.jpg") ? `<div style="position:absolute;left:740px;top:520px;width:300px;height:300px;filter:drop-shadow(0 16px 26px rgba(120,80,190,.35))">
+    <div style="position:absolute;left:203px;top:200px;width:32px;height:120px;background:${RED};border-radius:15px;transform:rotate(-45deg);transform-origin:top center"></div>
+    <div style="position:absolute;inset:0 40px 40px 0;border-radius:50%;border:14px solid ${RED};background:#fff url(${foto("lyam-giardia.jpg")}) center/cover;box-shadow:inset 0 0 0 5px #fff"></div></div>` :
+  `<div style="position:absolute;left:770px;top:540px;width:260px;height:260px;color:${RED};filter:drop-shadow(0 16px 26px rgba(120,80,190,.3))">${icon("lupa").replace('class="ic "','style="width:260px;height:260px"')}</div>`}
   <div class="sub" style="position:absolute;left:56px;top:570px;padding:16px 34px;font-size:38px">Farzandingizda ham bormi?</div>
 `, 1, TOTAL));
 
