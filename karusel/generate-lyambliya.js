@@ -9,11 +9,48 @@ const W = 1080, H = 1350;
 const foto = (n) => { const f = path.join(__dirname, "photos", n);
   return fs.existsSync(f) ? `data:image/jpeg;base64,${fs.readFileSync(f).toString("base64")}` : null; };
 const RED = "#8A5CD0", RED2 = "#A985E6", INK = "#2A1E3B", PINK = "#EFE6FB"; // och siyohrang (Dildora brendi)
-const OUT = path.join(__dirname, "output-lyambliya");
+// Mavzu: node generate-lyambliya.js [lyambliya|askarida]
+const TOPICS = {
+  lyambliya: {
+    out: "output-lyambliya", cover: "lyam-0.jpg", lupa: "lyam-giardia.jpg",
+    t1: "Lyambliya", t2: "borligini bildiruvchi", t3: "5 ta belgi", hook: "Farzandingizda ham bormi?",
+    label: "Lyambliya<br>belgisi", listTitle: "Lyambliyada", listSub: "Koʻp uchraydigan 5 ta belgi",
+    s8sub: "Agar sizda ushbu belgilardan", s8big: "2–3", s8small: "tasi boʻlsa,", s8right: "lyambliya boʻlishi mumkin.",
+    s8note: "Taxmin qilmang — <b>tahlil topshiring.</b><br>Oʻzingizcha dori ichish holatni yashirib qoʻyishi mumkin.",
+    ctaLead: "Belgilardan birortasi <b>tanish boʻlsa</b>, vaqtni boy bermang.", code: "LYAMBLIYA",
+    items: [
+      { ic: "qorin", foto: "lyam-1.jpg", nom: "Qorin ogʻrigʻi va dam boʻlishi", qator: ["Kindik atrofida tez-tez ogʻriq", "Ovqatdan keyin qorin shishishi", "Qorinda qurillash, gaz"] },
+      { ic: "ich", foto: "lyam-2.jpg", nom: "Ich ketishi yoki qabziyat", qator: ["Najas suyuq, koʻpikli, yogʻli", "Badboʻy hid", "Ich ketishi va qabziyat almashib turishi"] },
+      { ic: "kongil", foto: "lyam-3.jpg", nom: "Koʻngil aynishi, ishtahasizlik", qator: ["Ertalab koʻngil aynishi", "Ishtaha yoʻqolishi", "Ogʻizda achchiq taʼm"] },
+      { ic: "holsiz", foto: "lyam-4.jpg", nom: "Holsizlik va vazn yoʻqotish", qator: ["Tez charchash, rangparlik", "Bola vazn olmaydi", "Uyquda tishlarini gʻijirlatish, bezovtalik"] },
+      { ic: "teri", foto: "lyam-5.jpg", nom: "Teri toshmalari va allergiya", qator: ["Teri qichishi, toshmalar", "Davolansa ham qaytadigan dermatit", "Sababsiz allergiya"] },
+    ],
+  },
+  askarida: {
+    out: "output-askarida", cover: "ask-0.jpg", lupa: "ask-qurt.jpg",
+    t1: "Askarida", t2: "organizmga yetkazadigan", t3: "5 ta zarar", hook: "Farzandingizni himoya qiling",
+    label: "Askarida<br>zarari", listTitle: "Askaridaning", listSub: "Eng xavfli 5 ta zarari",
+    s8title: "Vaqtida<br>aniqlash muhim", s8sub: "Askarida koʻpincha", s8big: "Belgisiz", s8small: "yuradi,", s8right: "zarari esa sekin toʻplanadi.",
+    s8note: "Taxmin qilmang — <b>tahlil topshiring.</b><br>Oʻzingizcha dori ichish holatni yashirib qoʻyishi mumkin.",
+    ctaLead: "Farzandingiz sogʻligʻini <b>vaqtida tekshiring</b> — asoratlarning oldini oling.", code: "ASKARIDA",
+    items: [
+      { ic: "ichak", foto: "ask-1.jpg", nom: "Ichak tutilishi", qator: ["Koʻp qurtlar ichak yoʻlini toʻsib qoʻyadi", "Qattiq qorin ogʻrigʻi, qusish", "Shoshilinch tibbiy yordam talab qiladi"] },
+      { ic: "jigar", foto: "ask-2.jpg", nom: "Oʻt yoʻllarining bekilishi", qator: ["Qurt oʻt yoʻliga kirib qolishi mumkin", "Oʻng qovurgʻa ostida ogʻriq", "Sariqlik, oshqozon osti bezi yalligʻlanishi"] },
+      { ic: "holsiz", foto: "ask-3.jpg", nom: "Oʻsish va vazn ortda qolishi", qator: ["Ovqatdagi foydali moddalar soʻrilmaydi", "Bola vazn olmaydi, boʻyi oʻsmaydi", "Vitaminlar yetishmovchiligi"] },
+      { ic: "opka", foto: "ask-4.jpg", nom: "Yoʻtal va allergiya", qator: ["Lichinkalar oʻpka orqali oʻtadi", "Quruq yoʻtal, nafas qisishi", "Teri toshmalari, allergik reaksiya"] },
+      { ic: "kitob", foto: "ask-5.jpg", nom: "Holsizlik va diqqat pasayishi", qator: ["Tez charchash, rangparlik", "Darsda diqqatni jamlay olmaslik", "Asabiylik, uyqu buzilishi"] },
+    ],
+  },
+};
+const T = TOPICS[process.argv[2] || "lyambliya"];
+const OUT = path.join(__dirname, T.out);
 
 // Ikonkalar: qizil chiziqli chizmalar (viewBox 0 0 200 200)
 const I = {
   ichak: `<path d="M52 168V60a18 18 0 0 1 18-18h60a18 18 0 0 1 18 18v94a16 16 0 0 1-16 16h-16" fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 168V60a18 18 0 0 1 18-18h60a18 18 0 0 1 18 18v94a16 16 0 0 1-16 16h-16" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 74h48a12 12 0 0 1 0 24H76a12 12 0 0 0 0 24h48a12 12 0 0 1 0 24H96" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 74h48a12 12 0 0 1 0 24H76a12 12 0 0 0 0 24h48a12 12 0 0 1 0 24H96" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  jigar: `<path d="M30 92c0-34 36-52 80-52 40 0 62 16 62 40 0 30-34 64-84 70-36 4-58-22-58-58z" fill="none" stroke-width="8" stroke-linejoin="round"/><path d="M96 112c0 20 14 34 30 34" fill="none" stroke-width="7" stroke-linecap="round"/><ellipse cx="88" cy="136" rx="14" ry="20" fill="none" stroke-width="7"/>`,
+  opka: `<path d="M100 30v70M100 70l-20 14M100 70l20 14" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M78 60c-26 6-44 40-44 80 0 20 10 30 26 28 20-2 26-20 26-40V74c0-8-2-14-8-14zM122 60c26 6 44 40 44 80 0 20-10 30-26 28-20-2-26-20-26-40V74c0-8 2-14 8-14z" fill="none" stroke-width="8" stroke-linejoin="round"/>`,
+  kitob: `<path d="M100 60c-20-14-46-18-70-14v110c24-4 50 0 70 14 20-14 46-18 70-14V46c-24-4-50 0-70 14z" fill="none" stroke-width="8" stroke-linejoin="round"/><path d="M100 60v110" stroke-width="7"/><path d="M150 26c-6 6-8 12-4 18M164 20c-4 8-4 14 2 18" fill="none" stroke-width="5" stroke-linecap="round"/>`,
   lupa: `<circle cx="80" cy="80" r="56" fill="#fff" stroke-width="10"/><path d="M122 122l46 46" stroke-width="16" stroke-linecap="round"/><path d="M80 44c-20 0-30 18-30 34 0 22 14 40 30 40s30-18 30-40c0-16-10-34-30-34z" fill="#f5effd" stroke-width="5"/><circle cx="70" cy="70" r="7" stroke-width="0"/><circle cx="90" cy="70" r="7" stroke-width="0"/><path d="M72 118l-10 14M88 118l10 14M80 118v18" stroke-width="4" stroke-linecap="round"/>`,
   qorin: `<path d="M100 30c-38 0-58 30-58 72 0 40 26 68 58 68s58-28 58-68c0-42-20-72-58-72z" fill="none" stroke-width="8"/><circle cx="100" cy="112" r="6"/><path d="M70 74l10 14-10 14M130 74l-10 14 10 14" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 60l-12-8M24 100H8M28 140l-12 8M172 60l12-8M176 100h16M172 140l12 8" stroke-width="7" stroke-linecap="round"/>`,
   ich: `<path d="M100 28c-26 34-44 60-44 84a44 44 0 0 0 88 0c0-24-18-50-44-84z" fill="none" stroke-width="8" stroke-linejoin="round"/><path d="M78 118a22 22 0 0 0 22 22" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M40 60c-10 14-16 24-16 32a16 16 0 0 0 32 0c0-8-6-18-16-32zM160 60c-10 14-16 24-16 32a16 16 0 0 0 32 0c0-8-6-18-16-32z" fill="none" stroke-width="6"/>`,
@@ -68,13 +105,7 @@ const badge = LOGO_BELGI && LOGO_MATN
 const page = (inner, n, total) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
   ${deco}${inner}${badge}<div class="count">${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")} ›</div></body></html>`;
 
-const belgilar = [
-  { ic: "qorin", foto: "lyam-1.jpg", nom: "Qorin ogʻrigʻi va dam boʻlishi", qator: ["Kindik atrofida tez-tez ogʻriq", "Ovqatdan keyin qorin shishishi", "Qorinda qurillash, gaz"] },
-  { ic: "ich", foto: "lyam-2.jpg", nom: "Ich ketishi yoki qabziyat", qator: ["Najas suyuq, koʻpikli, yogʻli", "Badboʻy hid", "Ich ketishi va qabziyat almashib turishi"] },
-  { ic: "kongil", foto: "lyam-3.jpg", nom: "Koʻngil aynishi, ishtahasizlik", qator: ["Ertalab koʻngil aynishi", "Ishtaha yoʻqolishi", "Ogʻizda achchiq taʼm"] },
-  { ic: "holsiz", foto: "lyam-4.jpg", nom: "Holsizlik va vazn yoʻqotish", qator: ["Tez charchash, rangparlik", "Bola vazn olmaydi", "Uyquda tishlarini gʻijirlatish, bezovtalik"] },
-  { ic: "teri", foto: "lyam-5.jpg", nom: "Teri toshmalari va allergiya", qator: ["Teri qichishi, toshmalar", "Davolansa ham qaytadigan dermatit", "Sababsiz allergiya"] },
-];
+const belgilar = T.items;
 const TOTAL = belgilar.length + 4;
 const slides = [];
 
@@ -82,18 +113,18 @@ const slides = [];
 slides.push(page(`
   ${burst(900, 110, 15)}
   <div style="position:absolute;left:56px;top:150px;width:780px">
-    <div class="pill" style="padding:26px 52px"><span style="font-size:96px;line-height:1">Lyambliya</span></div>
-    <div style="margin:22px 0 0 24px;font-size:58px;font-weight:800;font-style:italic;line-height:1.08;color:${INK}">borligini bildiruvchi</div>
-    <div class="pill" style="margin-top:22px;padding:20px 46px"><span style="font-size:84px;line-height:1">5 ta belgi</span></div>
+    <div class="pill" style="padding:26px 52px"><span style="font-size:96px;line-height:1">${T.t1}</span></div>
+    <div style="margin:22px 0 0 24px;font-size:58px;font-weight:800;font-style:italic;line-height:1.08;color:${INK}">${T.t2}</div>
+    <div class="pill" style="margin-top:22px;padding:20px 46px"><span style="font-size:84px;line-height:1">${T.t3}</span></div>
   </div>
-  ${foto("lyam-0.jpg") ? `<div style="position:absolute;left:56px;right:56px;top:660px;height:480px;border-radius:44px;border:8px solid #fff;
-    box-shadow:0 20px 50px rgba(120,80,190,.22);background:url(${foto("lyam-0.jpg")}) center 30%/cover"></div>` :
+  ${foto(T.cover) ? `<div style="position:absolute;left:56px;right:56px;top:660px;height:480px;border-radius:44px;border:8px solid #fff;
+    box-shadow:0 20px 50px rgba(120,80,190,.22);background:url(${foto(T.cover)}) center 30%/cover"></div>` :
     `<div class="circle" style="left:300px;top:640px;width:500px;height:500px">${icon("ichak")}</div>`}
-  ${foto("lyam-giardia.jpg") ? `<div style="position:absolute;left:740px;top:520px;width:300px;height:300px;filter:drop-shadow(0 16px 26px rgba(120,80,190,.35))">
+  ${foto(T.lupa) ? `<div style="position:absolute;left:740px;top:520px;width:300px;height:300px;filter:drop-shadow(0 16px 26px rgba(120,80,190,.35))">
     <div style="position:absolute;left:203px;top:200px;width:32px;height:120px;background:${RED};border-radius:15px;transform:rotate(-45deg);transform-origin:top center"></div>
-    <div style="position:absolute;inset:0 40px 40px 0;border-radius:50%;border:14px solid ${RED};background:#fff url(${foto("lyam-giardia.jpg")}) center/cover;box-shadow:inset 0 0 0 5px #fff"></div></div>` :
+    <div style="position:absolute;inset:0 40px 40px 0;border-radius:50%;border:14px solid ${RED};background:#fff url(${foto(T.lupa)}) center/cover;box-shadow:inset 0 0 0 5px #fff"></div></div>` :
   `<div style="position:absolute;left:770px;top:540px;width:260px;height:260px;color:${RED};filter:drop-shadow(0 16px 26px rgba(120,80,190,.3))">${icon("lupa").replace('class="ic "','style="width:260px;height:260px"')}</div>`}
-  <div class="sub" style="position:absolute;left:56px;top:570px;padding:16px 34px;font-size:38px">Farzandingizda ham bormi?</div>
+  <div class="sub" style="position:absolute;left:56px;top:570px;padding:16px 34px;font-size:38px">${T.hook}</div>
 `, 1, TOTAL));
 
 // 2–6. Belgilar
@@ -101,7 +132,7 @@ belgilar.forEach((b, k) => {
   slides.push(page(`
     ${burst(920, 70, 15)}
     <div style="position:absolute;left:56px;top:96px;width:820px">
-      <div class="pill" style="padding:24px 50px"><span style="font-size:72px;line-height:1">Lyambliya<br>belgisi</span></div>
+      <div class="pill" style="padding:24px 50px"><span style="font-size:72px;line-height:1">${T.label}</span></div>
     </div>
     <div class="sub" style="position:absolute;left:72px;top:340px;padding:16px 34px;font-size:44px;max-width:760px">${b.nom}</div>
     <div style="position:absolute;left:56px;right:56px;top:440px;height:470px;border-radius:44px;overflow:hidden;border:8px solid #fff;
@@ -123,8 +154,8 @@ belgilar.forEach((b, k) => {
 // 7. Umumiy roʻyxat
 slides.push(page(`
   ${burst(920, 70, 15)}
-  <div style="position:absolute;left:56px;top:90px"><div class="pill" style="padding:24px 50px"><span style="font-size:74px;line-height:1">Lyambliyada</span></div></div>
-  <div class="sub" style="position:absolute;left:72px;top:232px;padding:16px 34px;font-size:42px">Koʻp uchraydigan 5 ta belgi</div>
+  <div style="position:absolute;left:56px;top:90px"><div class="pill" style="padding:24px 50px"><span style="font-size:74px;line-height:1">${T.listTitle}</span></div></div>
+  <div class="sub" style="position:absolute;left:72px;top:232px;padding:16px 34px;font-size:42px">${T.listSub}</div>
   <div style="position:absolute;left:56px;right:56px;top:340px;display:flex;flex-direction:column;gap:22px">
     ${belgilar.map((b, k) => `<div style="display:flex;align-items:center;gap:24px;background:#fff;border-radius:60px;padding:14px 30px 14px 14px;
       box-shadow:0 8px 22px rgba(120,80,190,.12)">
@@ -137,19 +168,19 @@ slides.push(page(`
 // 8. Sababini aniqlash
 slides.push(page(`
   ${burst(920, 70, 15)}
-  <div style="position:absolute;left:56px;top:96px"><div class="pill" style="padding:24px 50px"><span style="font-size:74px;line-height:1.05">Sababini<br>aniqlash muhim</span></div></div>
-  <div class="sub" style="position:absolute;left:72px;top:348px;padding:16px 34px;font-size:40px">Agar sizda ushbu belgilardan</div>
+  <div style="position:absolute;left:56px;top:96px"><div class="pill" style="padding:24px 50px"><span style="font-size:74px;line-height:1.05">${T.s8title || "Sababini<br>aniqlash muhim"}</span></div></div>
+  <div class="sub" style="position:absolute;left:72px;top:348px;padding:16px 34px;font-size:40px">${T.s8sub}</div>
   <div style="position:absolute;left:56px;top:450px;width:420px;height:330px;background:#fff;border-radius:40px;border-top:46px solid ${RED};
     box-shadow:0 16px 40px rgba(120,80,190,.2);text-align:center;padding-top:30px">
-    <div style="font-size:150px;font-weight:800;font-style:italic;color:${RED};line-height:1">2–3</div>
-    <div style="font-size:46px;font-weight:700;font-style:italic">tasi boʻlsa,</div></div>
+    <div style="font-size:150px;font-weight:800;font-style:italic;color:${RED};line-height:1;font-size:${T.s8big.length > 4 ? 96 : 150}px">${T.s8big}</div>
+    <div style="font-size:46px;font-weight:700;font-style:italic">${T.s8small}</div></div>
   <div style="position:absolute;left:520px;top:500px;right:56px;background:#fff;border-radius:40px;padding:34px 40px;
     box-shadow:0 16px 40px rgba(120,80,190,.14);font-size:46px;font-weight:800;font-style:italic;color:${RED};line-height:1.18">
-    lyambliya boʻlishi mumkin.</div>
+    ${T.s8right}</div>
   <div style="position:absolute;left:56px;right:56px;top:830px;display:flex;align-items:center;gap:30px;background:#fff;border-radius:40px;
     padding:30px 40px;box-shadow:0 16px 40px rgba(120,80,190,.14)">
     <div style="flex:none;width:130px;height:130px;color:${RED}">${icon("tahlil").replace('class="ic "', 'style="width:130px;height:130px"')}</div>
-    <div style="font-size:38px;line-height:1.3;font-weight:600">Taxmin qilmang — <b style="color:${RED}">tahlil topshiring.</b><br>Oʻzingizcha dori ichish holatni yashirib qoʻyishi mumkin.</div>
+    <div style="font-size:38px;line-height:1.3;font-weight:600">${T.s8note.replace("<b>", `<b style="color:${RED}">`)}</div>
   </div>
 `, belgilar.length + 3, TOTAL));
 
@@ -159,11 +190,11 @@ slides.push(page(`
   <div style="position:absolute;left:56px;top:80px"><div class="pill" style="padding:22px 46px"><span style="font-size:70px;line-height:1.05">Konsultatsiyaga<br>yoziling</span></div></div>
   <div class="circle" style="right:70px;top:330px;width:220px;height:220px">${icon("shifokor")}</div>
   <div style="position:absolute;left:56px;top:350px;width:640px;font-size:44px;line-height:1.3;font-weight:600">
-    Belgilardan birortasi <b style="color:${RED}">tanish boʻlsa</b>, vaqtni boy bermang.</div>
+    ${T.ctaLead.replace("<b>", `<b style="color:${RED}">`)}</div>
   <div style="position:absolute;left:56px;right:56px;top:580px;background:#fff;border-radius:40px;padding:26px 40px;
     box-shadow:0 20px 50px rgba(120,80,190,.18);text-align:center">
     <span style="font-size:40px;font-weight:600">Direktga </span>
-    <span class="pill" style="padding:10px 32px;vertical-align:middle"><span style="font-size:52px;line-height:1">«LYAMBLIYA»</span></span>
+    <span class="pill" style="padding:10px 32px;vertical-align:middle"><span style="font-size:52px;line-height:1">«${T.code}»</span></span>
     <span style="font-size:40px;font-weight:600"> deb yozing</span>
   </div>
   <div style="position:absolute;left:56px;right:56px;top:760px;background:#fff;border-radius:40px;padding:28px 40px;
