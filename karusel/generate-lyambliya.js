@@ -27,18 +27,18 @@ const TOPICS = {
     ],
   },
   askarida: {
-    out: "output-askarida", cover: "ask-0.jpg", lupa: "ask-qurt.jpg",
-    t1: "Askarida", t2: "organizmga yetkazadigan", t3: "5 ta zarar", hook: "Farzandingizni himoya qiling",
+    out: "output-askarida", cover: "ask-0.jpg", lupa: "ask-qurt.jpg", dr: "dr-portret.jpg",
+    t1: "Askarida", t2: "bolangizga yetkazadigan", t3: "5 ta zarar", hook: "3-sini koʻpchilik bilmaydi 👀",
     label: "Askarida<br>zarari", listTitle: "Askaridaning", listSub: "Eng xavfli 5 ta zarari",
     s8title: "Vaqtida<br>aniqlash muhim", s8sub: "Askarida koʻpincha", s8big: "Belgisiz", s8small: "yuradi,", s8right: "zarari esa sekin toʻplanadi.",
     s8note: "Taxmin qilmang — <b>tahlil topshiring.</b><br>Oʻzingizcha dori ichish holatni yashirib qoʻyishi mumkin.",
-    ctaLead: "Farzandingiz sogʻligʻini <b>vaqtida tekshiring</b> — asoratlarning oldini oling.", code: "ASKARIDA",
+    ctaLead: "Farzandingizni <b>vaqtida tekshiring</b> — asoratlarning oldini oling.", code: "ASKARIDA",
     items: [
-      { ic: "ichak", foto: "ask-1.jpg", nom: "Ichak tutilishi", qator: ["Koʻp qurtlar ichak yoʻlini toʻsib qoʻyadi", "Qattiq qorin ogʻrigʻi, qusish", "Shoshilinch tibbiy yordam talab qiladi"] },
-      { ic: "jigar", foto: "ask-2.jpg", nom: "Oʻt yoʻllarining bekilishi", qator: ["Qurt oʻt yoʻliga kirib qolishi mumkin", "Oʻng qovurgʻa ostida ogʻriq", "Sariqlik, oshqozon osti bezi yalligʻlanishi"] },
-      { ic: "holsiz", foto: "ask-3.jpg", nom: "Oʻsish va vazn ortda qolishi", qator: ["Ovqatdagi foydali moddalar soʻrilmaydi", "Bola vazn olmaydi, boʻyi oʻsmaydi", "Vitaminlar yetishmovchiligi"] },
-      { ic: "opka", foto: "ask-4.jpg", nom: "Yoʻtal va allergiya", qator: ["Lichinkalar oʻpka orqali oʻtadi", "Quruq yoʻtal, nafas qisishi", "Teri toshmalari, allergik reaksiya"] },
-      { ic: "kitob", foto: "ask-5.jpg", nom: "Holsizlik va diqqat pasayishi", qator: ["Tez charchash, rangparlik", "Darsda diqqatni jamlay olmaslik", "Asabiylik, uyqu buzilishi"] },
+      { ic: "ichak", foto: "ask-1.jpg", nom: "Ichak tutilishi", qator: ["Qurtlar ichakni toʻsib qoʻyadi", "Qattiq ogʻriq, qusish — shoshilinch holat"] },
+      { ic: "jigar", foto: "ask-2.jpg", nom: "Oʻt yoʻllari bekilishi", qator: ["Qurt oʻt yoʻliga kirib qoladi", "Oʻng qovurgʻa ostida ogʻriq, sariqlik"] },
+      { ic: "holsiz", foto: "ask-3.jpg", nom: "Oʻsishdan ortda qolish", qator: ["Ovqat foydasi soʻrilmaydi", "Bola vazn olmaydi, boʻyi oʻsmaydi"] },
+      { ic: "opka", foto: "ask-4.jpg", nom: "Yoʻtal va allergiya", qator: ["Lichinkalar oʻpka orqali oʻtadi", "Sababsiz yoʻtal, toshmalar"] },
+      { ic: "kitob", foto: "ask-5.jpg", nom: "Holsizlik, diqqat pasayishi", qator: ["Tez charchash, rangparlik", "Darsda diqqatni jamlay olmaslik"] },
     ],
   },
 };
@@ -110,7 +110,21 @@ const TOTAL = belgilar.length + 4;
 const slides = [];
 
 // 1. Muqova
-slides.push(page(`
+slides.push(T.dr && foto(T.dr) ? page(`
+  <div style="position:absolute;right:0;top:0;width:620px;height:1350px;background:url(${foto(T.dr)}) 60% 15%/cover;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)"></div>
+  <div style="position:absolute;left:56px;top:130px;width:640px">
+    <div class="pill" style="padding:24px 46px"><span style="font-size:104px;line-height:1">${T.t1}</span></div>
+    <div style="margin:24px 0 0 18px;font-size:50px;font-weight:800;font-style:italic;line-height:1.1;color:${INK}">${T.t2}</div>
+    <div class="pill" style="margin-top:22px;padding:18px 42px"><span style="font-size:92px;line-height:1">${T.t3}</span></div>
+  </div>
+  <div style="position:absolute;left:56px;top:640px;width:400px;height:400px;filter:drop-shadow(0 20px 34px rgba(120,80,190,.4))">
+    <div style="position:absolute;left:280px;top:270px;width:40px;height:150px;background:${RED};border-radius:20px;transform:rotate(-45deg);transform-origin:top center"></div>
+    <div style="position:absolute;inset:0 50px 50px 0;border-radius:50%;border:16px solid ${RED};background:#fff url(${foto(T.lupa)}) center/cover;box-shadow:inset 0 0 0 6px #fff"></div>
+  </div>
+  <div style="position:absolute;left:300px;top:1030px;transform:rotate(-4deg);background:#FFE46B;color:${INK};font-size:40px;font-weight:800;
+    padding:18px 30px;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.18)">${T.hook}</div>
+`, 1, TOTAL) : page(`
   ${burst(900, 110, 15)}
   <div style="position:absolute;left:56px;top:150px;width:780px">
     <div class="pill" style="padding:26px 52px"><span style="font-size:96px;line-height:1">${T.t1}</span></div>
@@ -135,14 +149,14 @@ belgilar.forEach((b, k) => {
       <div class="pill" style="padding:24px 50px"><span style="font-size:72px;line-height:1">${T.label}</span></div>
     </div>
     <div class="sub" style="position:absolute;left:72px;top:340px;padding:16px 34px;font-size:44px;max-width:760px">${b.nom}</div>
-    <div style="position:absolute;left:56px;right:56px;top:440px;height:470px;border-radius:44px;overflow:hidden;border:8px solid #fff;
+    <div style="position:absolute;left:56px;right:56px;top:440px;height:${b.qator.length < 3 ? 540 : 470}px;border-radius:44px;overflow:hidden;border:8px solid #fff;
       box-shadow:0 20px 50px rgba(120,80,190,.22);background:#ece2fa ${foto(b.foto) ? `url(${foto(b.foto)}) center/cover` : ""};
       display:flex;align-items:center;justify-content:center;color:${RED}">${foto(b.foto) ? "" : icon(b.ic).replace('class="ic "', 'style="width:260px;height:260px"')}</div>
     <div class="circle" style="right:40px;top:150px;width:250px;height:250px">${icon(b.ic)}</div>
     <div style="position:absolute;left:30px;top:410px;background:${RED};color:#fff;font-size:60px;font-weight:800;font-style:italic;
       border-radius:50%;width:116px;height:116px;display:flex;align-items:center;justify-content:center;border:6px solid #fff;
       box-shadow:0 10px 22px rgba(120,80,190,.35)">0${k + 1}</div>
-    <div style="position:absolute;left:56px;right:56px;top:936px;background:#fff;border-radius:36px;padding:24px 34px;
+    <div style="position:absolute;left:56px;right:56px;top:${b.qator.length < 3 ? 1004 : 936}px;background:#fff;border-radius:36px;padding:24px 34px;
       box-shadow:0 12px 30px rgba(120,80,190,.14);display:flex;flex-direction:column;gap:12px">
       ${b.qator.map((q) => `<div style="display:flex;gap:16px;align-items:center;font-size:34px;line-height:1.2;font-weight:600">
         <svg viewBox="0 0 40 40" style="flex:none;width:36px;height:36px"><circle cx="20" cy="20" r="20" fill="${RED}"/>
@@ -188,7 +202,9 @@ slides.push(page(`
 slides.push(page(`
   ${burst(920, 70, 15)}
   <div style="position:absolute;left:56px;top:80px"><div class="pill" style="padding:22px 46px"><span style="font-size:70px;line-height:1.05">Konsultatsiyaga<br>yoziling</span></div></div>
-  <div class="circle" style="right:70px;top:330px;width:220px;height:220px">${icon("shifokor")}</div>
+  ${T.dr && foto(T.dr) ? `<div style="position:absolute;right:56px;top:300px;width:250px;height:250px;border-radius:50%;border:8px solid #fff;
+    box-shadow:0 0 0 5px ${RED},0 18px 36px rgba(120,80,190,.3);background:url(${foto(T.dr)}) 55% 12%/220%"></div>` :
+    `<div class="circle" style="right:70px;top:330px;width:220px;height:220px">${icon("shifokor")}</div>`}
   <div style="position:absolute;left:56px;top:350px;width:640px;font-size:44px;line-height:1.3;font-weight:600">
     ${T.ctaLead.replace("<b>", `<b style="color:${RED}">`)}</div>
   <div style="position:absolute;left:56px;right:56px;top:580px;background:#fff;border-radius:40px;padding:26px 40px;
