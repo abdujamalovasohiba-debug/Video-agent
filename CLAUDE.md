@@ -213,6 +213,11 @@ Foydalanuvchi yuzini ko'rsatmaslikni so'rasa: xiralik/emoji EMAS — ovoz + mavz
 - Fon shovqini (konditsioner g'uvillashi) qolsa foydalanuvchi e'tiroz bildiradi. `afftdn` yetmaydi: pauzadan shovqin namunasini olib
   `noisereduce` (stationary, prop_decrease=0.95) bilan tozalang (≈ −20 dB), so'ng bazani shu ovoz bilan yig'ing.
 
+- **Mikrofonsiz (telefon) yozuvda** `noisereduce` yetmaydi — foydalanuvchi "shumni" deb e'tiroz bildirdi. DeepFilterNet3 ishlating:
+  alohida venv (`torch==2.3.1 torchaudio==2.3.1 "numpy<2" "packaging<24" deepfilternet`), model
+  `raw.githubusercontent.com/Rikorose/DeepFilterNet/main/models/DeepFilterNet3.zip` (github.com yopiq), `init_df(model_base_dir=...)`.
+  Avval xom ovozni ~+20 dB kuchaytiring, so'ng DF → kompressor → −14 LUFS → yengil `agate`.
+
 ## Foydali buyruqlar
 - Testlar: `python -m pytest -q tests`
 - Referensdan musiqa ajratish: `--music-from referens.mp4` (`pip install 'audio-separator[cpu]'`)
