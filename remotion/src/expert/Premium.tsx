@@ -44,7 +44,7 @@ export const PTitle: React.FC<P<Extract<Item, {type: 'ptitle'}>>> = ({item, u, w
             const cursor = last && now >= ln.t && Math.floor(now * 2.5) % 2 === 0;
             return (
               <div key={i} style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: (item.size ?? 96) * u, lineHeight: 1.05,
-                                   color: i === item.accent ? LILAC : '#FFFFFF', minHeight: (item.size ?? 96) * u * 1.05,
+                                   color: i === item.accent ? (item.accentColor ?? LILAC) : '#FFFFFF', minHeight: (item.size ?? 96) * u * 1.05,
                                    textShadow: `0 ${4 * u}px ${22 * u}px rgba(20,5,30,0.75), 0 0 ${6 * u}px rgba(20,5,30,0.6)`}}>
                 {ln.w.slice(0, n)}<span style={{opacity: cursor ? 1 : 0}}>|</span>
               </div>
@@ -52,7 +52,7 @@ export const PTitle: React.FC<P<Extract<Item, {type: 'ptitle'}>>> = ({item, u, w
           }
           return (
             <div key={i} style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: (item.size ?? 96) * u, lineHeight: 1.02,
-                                 color: i === item.accent ? LILAC : '#FFFFFF', opacity: p, transform: `translateY(${(1 - p) * 40 * u}px)`,
+                                 color: i === item.accent ? (item.accentColor ?? LILAC) : '#FFFFFF', opacity: p, transform: `translateY(${(1 - p) * 40 * u}px)`,
                                  textShadow: `0 ${4 * u}px ${24 * u}px rgba(20,5,30,0.65)`}}>
               {ln.w}
             </div>
