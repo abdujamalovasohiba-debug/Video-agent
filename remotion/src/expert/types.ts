@@ -38,7 +38,7 @@ export type Item =
   | {type: 'plower'; start: number; end: number; top?: number; name: string; role: string}
   | {type: 'pstep'; start: number; end: number; top?: number; size?: number; n: number; icon?: string; total?: number; label?: string; title: string; sub?: string; subAt?: number}
   | {type: 'pcount'; start: number; end: number; top?: number; value: number; prefix?: string; suffix?: string; caption: string}
-  | {type: 'psub'; start: number; end: number; top?: number; words: Word[]}
+  | {type: 'psub'; start: number; end: number; top?: number; color?: string; words: Word[]}
   | {type: 'follow'; start: number; end: number; image: string; label?: string; done?: string};
 
 export type Palette = {brown: string; cream: string; hookBg: string; keyword: string; text: string};

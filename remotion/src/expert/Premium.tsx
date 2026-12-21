@@ -151,7 +151,7 @@ export const PSub: React.FC<P<Extract<Item, {type: 'psub'}>>> = ({item, u, w, h}
                    fontFamily: 'Montserrat', fontWeight: 700, fontSize: 52 * u, lineHeight: 1.35}}>
         {item.words.map((wd: Word, i: number) => (
           <span key={i} style={{display: 'inline-block', margin: `0 ${5 * u}px`, padding: `0 ${10 * u}px`, borderRadius: 10 * u,
-                                color: '#FFFFFF', background: i === cur ? PLUM : 'transparent',
+                                color: '#FFFFFF', background: i === cur ? (item.color ?? PLUM) : 'transparent',
                                 textShadow: i === cur ? 'none' : `0 ${2 * u}px ${8 * u}px rgba(0,0,0,0.75)`}}>{wd.w}</span>
         ))}
       </div>
