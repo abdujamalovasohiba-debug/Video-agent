@@ -36,7 +36,7 @@ export type Item =
   | {type: 'profile'; start: number; end: number; top?: number; image?: string; name: string; stats?: string[]}
   | {type: 'ptitle'; start: number; end: number; top?: number; size?: number; kicker?: string; typing?: boolean; accentColor?: string; accent?: number; lines: Word[]}
   | {type: 'plower'; start: number; end: number; top?: number; name: string; role: string}
-  | {type: 'pstep'; start: number; end: number; top?: number; size?: number; n: number; icon?: string; total?: number; label?: string; title: string; sub?: string; subAt?: number}
+  | {type: 'pstep'; start: number; end: number; top?: number; size?: number; n: number; icon?: string; total?: number; label?: string; title: string; sub?: string; subAt?: number; color?: string}
   | {type: 'pcount'; start: number; end: number; top?: number; value: number; prefix?: string; suffix?: string; caption: string}
   | {type: 'psub'; start: number; end: number; top?: number; color?: string; words: Word[]}
   | {type: 'follow'; start: number; end: number; image: string; label?: string; done?: string};

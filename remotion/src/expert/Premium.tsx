@@ -96,14 +96,14 @@ export const PStep: React.FC<P<Extract<Item, {type: 'pstep'}>>> = ({item, u, w, 
       <div style={{position: 'absolute', top: h * (item.top ?? 0.66), left: w * 0.06, right: w * 0.06, ...glass(u),
                    padding: `${26 * u}px ${30 * u}px`, display: 'flex', alignItems: 'center', gap: 26 * u,
                    transform: `translateY(${(1 - s) * 80 * u}px) scale(${0.94 + 0.06 * s})`, opacity: Math.min(1, s * 1.4)}}>
-        <div style={{width: 118 * u, height: 118 * u, borderRadius: '50%', background: PLUM, color: CREAM, flexShrink: 0,
+        <div style={{width: 118 * u, height: 118 * u, borderRadius: '50%', background: item.color ?? PLUM, color: CREAM, flexShrink: 0,
                      display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Playfair', fontWeight: 800, fontSize: 58 * u}}>
           {item.icon ?? String(item.n).padStart(2, '0')}
         </div>
         <div style={{flex: 1}}>
-          <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 26 * u, letterSpacing: 4 * u, color: '#8A6BB0',
+          <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 26 * u, letterSpacing: 4 * u, color: item.color ?? '#8A6BB0',
                        textTransform: 'uppercase'}}>{item.label ?? `${item.n}-qadam`}</div>
-          <div style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: (item.size ?? 60) * u, color: PLUM, lineHeight: 1.05}}>{item.title}</div>
+          <div style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: (item.size ?? 60) * u, color: item.color ?? PLUM, lineHeight: 1.05}}>{item.title}</div>
           {item.sub ? (
             <div style={{fontFamily: 'Montserrat', fontWeight: 500, fontSize: 32 * u, color: '#5A4A66', marginTop: 6 * u, opacity: sub,
                          lineHeight: 1.2}}>{item.sub}</div>
