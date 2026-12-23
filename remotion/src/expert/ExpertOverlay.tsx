@@ -8,6 +8,7 @@ import {Diag, Glow, Karaoke, Keys, Panel, Stamps, Tri, White} from './Explainer'
 import {Ask, Labels, Quote, Story} from './Story';
 import {Duet, NumScreen, Plaque, Profile} from './Pair';
 import {PCount, PLower, PStep, PSub, PTitle} from './Premium';
+import {DEnd, DPaper, DRed, DScan, DTitle} from './Doc';
 import {Item, PALETTE, Palette} from './types';
 
 loadFonts();
@@ -22,7 +23,7 @@ export type ExpertProps = {
   captionTop?: number; // so'zma-so'z matn balandligi (yuzdan pastda bo'lishi uchun)
 };
 
-const ORDER = {card: 0, caption: 1, number: 1, duo: 1, gold: 1, stat: 1, plain: 1, point: 1, hook: 2, headline: 2, tri: 2, keys: 2, stamps: 2, white: 3, glow: 5, panel: 1, karaoke: 2, diag: 1, bubble: 2, follow: 2, leak: 3, flash: 4, story: 2, labels: 2, quote: 3, ask: 1, plaque: 2, numscreen: 3, duet: 2, profile: 2, ptitle: 2, plower: 2, pstep: 2, pcount: 2, psub: 3} as const;
+const ORDER = {card: 0, caption: 1, number: 1, duo: 1, gold: 1, stat: 1, plain: 1, point: 1, hook: 2, headline: 2, tri: 2, keys: 2, stamps: 2, white: 3, glow: 5, panel: 1, karaoke: 2, diag: 1, bubble: 2, follow: 2, leak: 3, flash: 4, story: 2, labels: 2, quote: 3, ask: 1, plaque: 2, numscreen: 3, duet: 2, profile: 2, ptitle: 2, plower: 2, pstep: 2, pcount: 2, psub: 3, dtitle: 2, dpaper: 2, dred: 2, dscan: 1, dend: 4} as const;
 
 // Butun video uchun bitta shaffof overlay: rejadagi har bir element o'z vaqtida chiqadi.
 // Elementlar absolyut vaqt (soniya) bilan ishlaydi, shuning uchun Sequence ishlatilmaydi.
@@ -74,6 +75,11 @@ export const ExpertOverlay: React.FC<ExpertProps> = (p) => {
           {it.type === 'duet' && <Duet item={it} {...common} />}
           {it.type === 'profile' && <Profile item={it} {...common} />}
           {it.type === 'ptitle' && <PTitle item={it} {...common} />}
+          {it.type === 'dtitle' && <DTitle item={it} {...common} />}
+          {it.type === 'dpaper' && <DPaper item={it} {...common} />}
+          {it.type === 'dred' && <DRed item={it} {...common} />}
+          {it.type === 'dscan' && <DScan item={it} {...common} />}
+          {it.type === 'dend' && <DEnd item={it} {...common} />}
           {it.type === 'plower' && <PLower item={it} {...common} />}
           {it.type === 'pstep' && <PStep item={it} {...common} />}
           {it.type === 'pcount' && <PCount item={it} {...common} />}

@@ -7,6 +7,7 @@ const FONTS = [
   {family: 'Courgette', file: 'fonts/Courgette.ttf'},
   {family: 'Anton', file: 'fonts/Anton.ttf'},
   {family: 'Playfair', file: 'fonts/Playfair.ttf'},
+  {family: 'SpaceMono', file: 'fonts/SpaceMono.ttf'},
 ];
 
 let loaded = false;
@@ -17,7 +18,7 @@ export const loadFonts = () => {
   const handle = delayRender('Shriftlar yuklanmoqda');
   Promise.all(
     FONTS.map(async ({family, file}) => {
-      const face = new FontFace(family, `url(${staticFile(file)})`, family === 'Courgette' || family === 'Anton' ? {} : {weight: '100 900'});
+      const face = new FontFace(family, `url(${staticFile(file)})`, family === 'Courgette' || family === 'Anton' || family === 'SpaceMono' ? {} : {weight: '100 900'});
       await face.load();
       document.fonts.add(face);
     }),
