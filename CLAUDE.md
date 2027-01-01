@@ -156,6 +156,12 @@ Foydalanuvchi talablari (o'zgartirmang, agar o'zi so'ramasa):
 - "Syomka" deb yozing (S'yomka emas). Oq kiyimli kadrlarda subtitr sariq (`plan.json` da `"palette"`).
 - Alohida rangli fon kartasi (card) shart emas bo'lsa ishlatmang — foydalanuvchiga yoqmadi.
 
+## Sohibaning o'z videolari: gap uslubi va sifat
+- Ekrandagi yozuvlarni adabiy tilga o'girmang, uning so'zlarini qoldiring: "Peregovor" (muzokara emas), "Remont" (ta'mir emas), "Syomka".
+  Qisqa, lekin ma'noli ibora bo'lsin ("Bolalar quvonchi", "Yilning eng yaxshi kitobi"). Shaxsiy kadr ma'nosi noaniq bo'lsa, so'rang.
+- Sifat pasaymasin: chiqish 1080x1920, oraliq fayllar crf 10-16, oxirgi siqish bitta. 30 MB ga sig'masa H.264 o'rniga
+  `libx265` 2-pass + `-tag:v hvc1`. Asl fayl 720p kelsa ayting va Google Drive orqali aslini so'rang.
+
 ## Har bir video uchun qadamlar
 
 1. Yuklangan faylni ishchi papkaga ko'chiring, `ffprobe` bilan ko'ring, kontakt-varaq bilan kadrlarni tekshiring.
