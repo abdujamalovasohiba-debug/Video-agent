@@ -161,6 +161,9 @@ Foydalanuvchi talablari (o'zgartirmang, agar o'zi so'ramasa):
   Qisqa, lekin ma'noli ibora bo'lsin ("Bolalar quvonchi", "Yilning eng yaxshi kitobi"). Shaxsiy kadr ma'nosi noaniq bo'lsa, so'rang.
 - Sifat pasaymasin: chiqish 1080x1920, oraliq fayllar crf 10-16, oxirgi siqish bitta. 30 MB ga sig'masa H.264 o'rniga
   `libx265` 2-pass + `-tag:v hvc1`. Asl fayl 720p kelsa ayting va Google Drive orqali aslini so'rang.
+- Faqat yozuv qo'shilsa `agent.py` emas, `tools/overlay_hq.py asl.mov reja.json chiqish.mp4 --mb 28` ishlating: shaffof qatlam asl faylga
+  bir martada qo'yiladi. Tuzatilgan bo'laklar (xira yuz, o'chirilgan yozuv) — `--patch video@x,y,kadr`.
+- Yillik xulosa videosida u **o'z yuzini xira qilishni** so'radi (xo'jayini va mijozlar ochiq qolgan).
 
 ## Har bir video uchun qadamlar
 
