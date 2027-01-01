@@ -24,10 +24,12 @@ const glass = (u: number): React.CSSProperties => ({
 // Hook sarlavha: kichik binafsha yorliq + serif KATTA qatorlar (so'zma-so'z ko'tariladi).
 export const PTitle: React.FC<P<Extract<Item, {type: 'ptitle'}>>> = ({item, u, w, h}) => {
   const {now} = useNow();
-  const o = inOut(now, item.start, item.end);
+  const o = item.quick
+    ? Math.min(interpolate(now, [item.start, item.start + 0.1], [0, 1], clamp), interpolate(now, [item.end - 0.07, item.end], [1, 0], clamp))
+    : inOut(now, item.start, item.end);
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', top: h * (item.top ?? 0.07), left: w * 0.07, right: w * 0.07, textAlign: 'center'}}>
+      <div style={{position: 'absolute', top: h * (item.top ?? 0.07), left: w * 0.07, right: w * 0.07, textAlign: 'center', fontVariantNumeric: 'lining-nums'}}>
         {item.kicker ? (
           <div style={{display: 'inline-block', background: PLUM, color: CREAM, fontFamily: 'Montserrat', fontWeight: 700,
                        fontSize: 34 * u, letterSpacing: 4 * u, padding: `${8 * u}px ${24 * u}px`, borderRadius: 999,
@@ -36,7 +38,7 @@ export const PTitle: React.FC<P<Extract<Item, {type: 'ptitle'}>>> = ({item, u, w
           </div>
         ) : null}
         {item.lines.map((ln, i) => {
-          const p = interpolate(now, [ln.t, ln.t + 0.45], [0, 1], {...clamp, easing: ease});
+          const p = interpolate(now, [ln.t, ln.t + (item.quick ? 0.18 : 0.45)], [0, 1], {...clamp, easing: ease});
           if (item.typing) {
             // Yozuv mashinkasi: harflar ketma-ket paydo bo'ladi, oxirida kursor miltillaydi
             const n = Math.max(0, Math.min(ln.w.length, Math.floor((now - ln.t) / 0.045)));
