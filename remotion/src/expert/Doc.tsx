@@ -46,13 +46,14 @@ export const DPaper: React.FC<P<Extract<Item, {type: 'dpaper'}>>> = ({item, u, w
   const teethB = Array.from({length: 24}, (_, i) => `${100 - (i / 23) * 100}% ${i % 2 ? 100 : 94}%`).join(',');
   return (
     <AbsoluteFill style={{opacity: fade(now, item.start, item.end)}}>
-      <div style={{position: 'absolute', top: h * (item.top ?? 0.16), left: w * 0.12, right: w * 0.12,
+      <div style={{position: 'absolute', top: h * (item.top ?? 0.16), left: w * (item.inset ?? 0.12), right: w * (item.inset ?? 0.12),
                    transform: `translateY(${(1 - p) * -30 * u}px) rotate(${item.tilt ?? -1.5}deg)`}}>
-        <div style={{background: '#F3EAD6', clipPath: `polygon(${teeth},${teethB})`, padding: `${26 * u}px ${30 * u}px`,
+        <div style={{background: '#F3EAD6', clipPath: `polygon(${teeth},${teethB})`, padding: `${26 * u}px ${30 * u}px`, boxSizing: 'border-box',
+                     minHeight: h * (item.minH ?? 0), display: 'flex', flexDirection: 'column', justifyContent: 'center',
                      boxShadow: `0 ${8 * u}px ${22 * u}px rgba(0,0,0,0.35)`, textAlign: 'center', fontFamily: 'SpaceMono', color: '#2B2B2B'}}>
-          <div style={{fontSize: 54 * u, letterSpacing: 2 * u, minHeight: 62 * u}}>{typed(item.line1, item.start + 0.2)}</div>
+          <div style={{fontSize: (item.size ?? 54) * u, letterSpacing: 2 * u, lineHeight: 1.15, minHeight: (item.size ?? 54) * 1.15 * u}}>{typed(item.line1, item.start + 0.2)}</div>
           {item.line2 ? (
-            <div style={{fontSize: 44 * u, letterSpacing: 2 * u, marginTop: 4 * u, minHeight: 52 * u, fontWeight: 700}}>
+            <div style={{fontSize: (item.size ?? 44) * u, letterSpacing: 2 * u, lineHeight: 1.15, marginTop: 4 * u, minHeight: (item.size ?? 44) * 1.15 * u, fontWeight: 700}}>
               {typed(item.line2, item.start + 0.2 + item.line1.length * 0.05)}
             </div>
           ) : null}
@@ -69,8 +70,9 @@ export const DRed: React.FC<P<Extract<Item, {type: 'dred'}>>> = ({item, u, w, h}
   return (
     <AbsoluteFill style={{opacity: fade(now, item.start, item.end), alignItems: 'center'}}>
       <div style={{position: 'absolute', top: h * (item.top ?? 0.62), border: `${3 * u}px solid #FF3B30`,
-                   background: 'rgba(160,0,0,0.35)', padding: `${12 * u}px ${22 * u}px`, fontFamily: 'SpaceMono',
-                   color: '#FF6B60', fontSize: 42 * u, letterSpacing: 2 * u, textAlign: 'center', lineHeight: 1.25,
+                   background: item.solid ? '#5E0C0A' : 'rgba(160,0,0,0.35)', boxSizing: 'border-box',
+                   minWidth: w * (item.minW ?? 0), minHeight: h * (item.minH ?? 0), display: 'flex', alignItems: 'center', justifyContent: 'center', padding: `${12 * u}px ${22 * u}px`, fontFamily: 'SpaceMono',
+                   color: item.solid ? '#FFFFFF' : '#FF6B60', fontSize: 42 * u, letterSpacing: 2 * u, textAlign: 'center', lineHeight: 1.25,
                    textTransform: 'uppercase', maxWidth: w * 0.84, whiteSpace: 'pre-line', textShadow: `0 0 ${8 * u}px rgba(255,40,40,0.5)`}}>
         {item.text.slice(0, n)}
       </div>

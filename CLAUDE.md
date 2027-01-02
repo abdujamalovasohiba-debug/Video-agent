@@ -67,6 +67,13 @@ Referens: 25 s, 720x1280, yigit ko'chada (shisha binolar), qo'lda kamera, tez ga
 - **Tuzilma:** hook (0–2 s: "Qanaqa qilib 5 MINUT") → muammo/yechim punktlari ob'ektlar bilan → oq ekranli tushuntirish →
   qiymat (14 kun BEPUL) → CTA: "izohga AGENT deb yozing" (oltin, "deb yozing" sariq pill) → "Direct'ga yuboraman".
 
+## "Hujjatli" (Remotion `Doc.tsx`: dtitle, dpaper, dred, dscan, dend)
+KATTA Montserrat qatorlar: oddiy so'z oq (≈62), kalit so'z to'q sariq (≈104), har so'z o'z vaqtida sakrab chiqadi; savol/hook - krem qog'oz lenta (`dpaper`),
+yorliq - qizil ramka (`dred`), jarayonda yashil skaner (`dscan`). Matn yuzdan pastda (`top≈0.545`, yaqin plandagi yuzda 0.68-0.77).
+- **Allaqachon montaj qilingan video kelsa:** eski subtitrni kadrma-kadr o'chirish mumkin (top-hat niqob + `cv2.inpaint`, qo'shni kadr bilan yumshatish),
+  yangi yozuvni o'sha joy ustiga qo'ying; eski kartalarni `dpaper` (`minH`, `inset`), xira plashkalarni `dred` (`solid`, `minW`, `minH`, `text: ""`) bilan yoping.
+  Eski subtitr gapning aniq matnini ham beradi (Whisper shevani yaxshi tushunmaydi).
+
 ## "Split" referensi (nomi hali berilmagan) — Remotion: `panel`, `karaoke` (`Explainer.tsx`)
 Referens: tepada kontent (oq karta / skrinshot), pastda gapiruvchi, chegarada 2 qatorli subtitr (aytilgan so'z oq, keyingisi kulrang).
 Pastda gapiruvchining o'z videosi (sinxron, `crop=1080:1060:0:430`, kesimlarda navbatma-navbat 6% zoom; foydalanuvchi shuni tanladi): tepada oq panel (qora ikonka + KATTA so'z + qizil ✗ / yashil ✓ pill), pastki qism y=860..1920, subtitr `top≈0.40`. "Muammo → Demak, ..." formatida har savol-javobga bitta panel; namunasi: v14.

@@ -39,8 +39,8 @@ export type Item =
   | {type: 'pstep'; start: number; end: number; top?: number; size?: number; n: number; icon?: string; total?: number; label?: string; title: string; sub?: string; subAt?: number; color?: string}
   | {type: 'pcount'; start: number; end: number; top?: number; value: number; prefix?: string; suffix?: string; caption: string}
   | {type: 'dtitle'; start: number; end: number; top?: number; lines: {w: string; t: number; color?: string; size?: number}[]}
-  | {type: 'dpaper'; start: number; end: number; top?: number; tilt?: number; line1: string; line2?: string}
-  | {type: 'dred'; start: number; end: number; top?: number; text: string}
+  | {type: 'dpaper'; start: number; end: number; top?: number; tilt?: number; line1: string; line2?: string; inset?: number; minH?: number; size?: number}
+  | {type: 'dred'; start: number; end: number; top?: number; text: string; solid?: boolean; minW?: number; minH?: number}
   | {type: 'dscan'; start: number; end: number; label?: string}
   | {type: 'dend'; start: number; end: number; title: string; sub?: string; subColor?: string}
   | {type: 'psub'; start: number; end: number; top?: number; color?: string; words: Word[]}
